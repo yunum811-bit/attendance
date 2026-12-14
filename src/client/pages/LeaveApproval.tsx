@@ -23,6 +23,7 @@ interface PendingRequest {
   attachment?: string;
   attachment_name?: string;
   created_at: string;
+  approved_at?: string;
 }
 
 export default function LeaveApproval({ user }: LeaveApprovalProps) {
@@ -403,6 +404,14 @@ export default function LeaveApproval({ user }: LeaveApprovalProps) {
                     <p className="text-xs text-gray-600">
                       {req.leave_type_name} | {req.start_date} ถึง {req.end_date} ({req.days} วัน)
                     </p>
+                    {req.approved_at && (
+                      <p className="text-xs text-blue-600 mt-0.5">
+                        ✅ อนุมัติเมื่อ: {new Date(req.approved_at).toLocaleString('th-TH', {
+                          year: 'numeric', month: 'short', day: 'numeric',
+                          hour: '2-digit', minute: '2-digit'
+                        })}
+                      </p>
+                    )}
                     {req.attachment && (
                       <a href={req.attachment} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">
                         📎 {req.attachment_name || 'ดูเอกสารแนบ'}

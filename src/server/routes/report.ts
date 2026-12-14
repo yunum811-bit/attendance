@@ -82,7 +82,7 @@ router.get('/leave', (req: Request, res: Response) => {
 
   let query = `
     SELECT lr.start_date, lr.end_date, lr.days, lr.reason, lr.status, lr.created_at,
-           lr.reject_reason,
+           lr.reject_reason, lr.approved_at,
            lt.name as leave_type_name,
            e.employee_code, e.first_name, e.last_name,
            d.name as department_name,
@@ -143,6 +143,7 @@ router.get('/leave', (req: Request, res: Response) => {
       'เหตุผล': r.reason || '',
       'สถานะ': statusMap[r.status] || r.status,
       'ผู้อนุมัติ': r.approver_name || '-',
+      'วันเวลาที่อนุมัติ': r.approved_at ? new Date(r.approved_at).toLocaleString('th-TH') : '-',
       'เหตุผลที่ปฏิเสธ': r.reject_reason || '',
     }));
 
